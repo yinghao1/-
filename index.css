@@ -1,0 +1,93 @@
+/* Custom style overrides */
+.rounded-lg {
+  border-radius: 0.4rem;
+}
+
+/* Toast animation */
+.toast-enter-active,
+.toast-leave-active {
+  transition: all 0.3s ease;
+}
+
+.toast-enter-from,
+.toast-leave-to {
+  opacity: 0;
+  transform: translate(-50%, -20px);
+}
+
+/* Print styles - only print A4 pages as images */
+@media print {
+  /* Hide all non-print elements */
+  .no-print {
+    display: none !important;
+  }
+
+  /* Reset body and html for print */
+  html, body {
+    margin: 0 !important;
+    padding: 0 !important;
+    background: white !important;
+    width: 210mm !important;
+    height: auto !important;
+    overflow: visible !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  /* Hide root app container when printing images */
+  #root {
+    display: none !important;
+  }
+
+  /* Print images container - this is the main print content */
+  #print-images-container {
+    display: block !important;
+    position: static !important;
+    width: 210mm !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: white !important;
+  }
+
+  /* Each page image wrapper */
+  .print-page-image {
+    display: block !important;
+    width: 210mm !important;
+    height: 297mm !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    page-break-after: always !important;
+    break-after: page !important;
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+    overflow: hidden !important;
+    background: white !important;
+  }
+
+  .print-page-image:last-child {
+    page-break-after: auto !important;
+    break-after: auto !important;
+  }
+
+  .print-page-image img {
+    display: block !important;
+    width: 210mm !important;
+    height: 297mm !important;
+    object-fit: fill !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  /* Ensure colors print correctly */
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+    color-adjust: exact !important;
+  }
+
+  /* Page setup */
+  @page {
+    size: A4 portrait;
+    margin: 0;
+  }
+}

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GroupCheck Pro</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              primary: '#3b82f6', // blue-500
+              secondary: '#64748b', // slate-500
+              paper: '#ffffff',
+            },
+            fontFamily: {
+              sans: ['Inter', 'system-ui', 'sans-serif'],
+            }
+          }
+        }
+      }
+    </script>
+    <style>
+      /* A4 Paper Size simulation for screen */
+      .a4-paper {
+        width: 210mm;
+        min-height: 297mm;
+        height: 297mm;
+        margin: auto;
+        background: white;
+        overflow: hidden;
+      }
+      /* Print styles are defined in index.css */
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "vue": "https://esm.sh/vue@3.4.19/dist/vue.esm-browser.js",
+    "lucide-vue-next": "https://esm.sh/lucide-vue-next@0.330.0"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+  <body class="text-slate-800 antialiased overflow-hidden" style="background: linear-gradient(0deg, #fff4ee, #eef5ff), #fff;">
+    <div id="root"></div>
+  <script type="module" src="/index.tsx"></script>
+</body>
+</html>
